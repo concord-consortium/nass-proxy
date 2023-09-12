@@ -1,0 +1,25 @@
+{
+  "name": "nass-proxy",
+  "version": "1.0.0",
+  "description": "This is a proxy server to enable the NASS CODAP Plugin to query the NASS/USDA API from the browser.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/concord-consortium/nass-proxy.git"
+  },
+  "author": "Lucy Blagg",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/concord-consortium/nass-proxy/issues"
+  },
+  "homepage": "https://github.com/concord-consortium/nass-proxy#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "http-proxy": "^1.18.1",
+    "node-fetch": "^2.6.1"
+  }
+}

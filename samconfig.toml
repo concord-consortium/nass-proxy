@@ -4,7 +4,7 @@ version = 0.1
 
 [default]
 [default.global.parameters]
-stack_name = "sam"
+stack_name = "nass-codap-plugin-proxy"
 
 [default.build.parameters]
 cached = true

@@ -1,14 +1,28 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: >
-  sam
+  NASS CODAP Plugin Proxy
 
-  Sample SAM Template for sam
+  SAM Template for NASS CODAP Plugin Proxy
+
+Parameters:
+  ApiKey:
+    Type: String
+    Description: Api key for https://quickstats.nass.usda.gov/api/
 
 # More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
 Globals:
   Function:
-    Timeout: 3
+    Timeout: 180
+    Tags:
+      Contact: "dmartin"
+      Environment: "production"
+      Project: "NASS CODAP Plugin"
+  Api:
+    Cors:
+      AllowMethods: "'GET,OPTIONS'"
+      AllowHeaders: "'content-type'"
+      AllowOrigin: "'*'"
 
 Resources:
   ProxyFunction:
@@ -25,6 +39,9 @@ Resources:
           Properties:
             Path: /proxy
             Method: get
+      Environment:
+        Variables:
+          API_KEY: !Ref ApiKey
     Metadata: # Manage esbuild properties
       BuildMethod: esbuild
       BuildProperties:
@@ -40,7 +57,7 @@ Outputs:
   # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
   ProxyApi:
     Description: "API Gateway endpoint URL for Prod stage for Proxy function"
-    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/hello/"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/proxy/"
   ProxyFunction:
     Description: "Proxy Lambda Function ARN"
     Value: !GetAtt ProxyFunction.Arn

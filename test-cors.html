@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test CORS</title>
+</head>
+<body>
+  Testing CORS...
+
+  <p>
+    <button onClick="doRequest()">Do Request</button>
+  </p>
+
+  <pre id="output">
+
+  </pre>
+
+  <script>
+    const prodUrl = "https://74lmfxwdw3.execute-api.us-east-1.amazonaws.com/Prod/proxy/?year__GE=2022&commodity_desc=CORN&state_alpha=VA"
+    const localUrl = "http://127.0.0.1:3000/proxy?year__GE=2022&commodity_desc=CORN&state_alpha=VA";
+    const doRequest = async () => {
+      const f = await fetch(prodUrl)
+      const body = await f.json()
+      const output = document.getElementById("output")
+      output.innerText = JSON.stringify(body, null, 2)
+    }
+  </script>
+</body>
+</html>

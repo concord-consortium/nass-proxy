@@ -14,11 +14,10 @@
   },
   "dependencies": {
     "esbuild": "^0.14.14",
-    "http-proxy": "^1.18.1"
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.92",
-    "@types/http-proxy": "^1.17.11",
     "@types/jest": "^29.2.0",
     "@types/node": "^18.11.4",
     "@typescript-eslint/eslint-plugin": "^5.10.2",

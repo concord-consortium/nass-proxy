@@ -1,5 +1,26 @@
 # NASS CODAP Plugin Proxy
 
+This proxy exists to return data from https://quickstats.nass.usda.gov/api with CORS headers added.
+
+## Development Quickstart
+
+1. Install the AWS SAM CLI
+2. Get an API key from here https://quickstats.nass.usda.gov/api/
+3. Create a local JSON file named `dev-env.json` in the root of this project (it is already in `.gitignore`) with this content:
+  ```
+  {
+    "ProxyFunction": {
+      "API_KEY": "REAL-API-KEY"
+    }
+  }
+  ```
+4. Build the code with `sam build`
+5. Test the code locally with `sam local start-api -n ./dev-env.json`
+6. Deploy the code with `sam deploy guided --parameter-overrides ApiKey=REAL-API-KEY`
+
+
+## Boilerplate SAM Info
+
 This project contains source code and supporting files for a serverless application that you can deploy with the SAM CLI. It includes the following files and folders.
 
 - proxy - Code for the application's Lambda function written in TypeScript.

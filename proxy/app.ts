@@ -11,8 +11,6 @@ const CORS_HEADERS = {
 };
 const API_URL = "https://quickstats.nass.usda.gov/api/api_GET"
 
-const cache = new Map<string,string>();
-
 export const lambdaHandler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {
 
   if (event.httpMethod.toUpperCase() == "OPTIONS") {
@@ -39,37 +37,19 @@ export const lambdaHandler = async (event: APIGatewayProxyEvent): Promise<APIGat
   const params = (event.queryStringParameters || {}) as QueryParams;
   delete params.key;
   delete params.format;
-  const paramKeys = Object.keys(params);
-  const sortedParams = paramKeys.sort().reduce<QueryParams>((acc, cur) => {
-    acc[cur] = params[cur];
-    return acc;
-  }, {});
 
-  const cacheKey = querystring.stringify(sortedParams);
-  const query = querystring.stringify({...sortedParams, key: apiKey, format: "JSON"});
+  const query = querystring.stringify({...params, key: apiKey, format: "JSON"});
   const url = `${API_URL}?${query}`;
 
   try {
-    let body = cache.get(cacheKey) || "{}";
-    const cacheHit = cache.has(cacheKey);
-
-    if (cacheHit) {
-      console.log(`CACHE HIT: ${cacheKey}`);
-    } else {
-      console.log(`CACHE MISS: ${cacheKey}`);
-      const response = await fetch(url);
-      const data = await response.json();
-      body = JSON.stringify(data);
-      cache.set(cacheKey, body);
-    }
+    const response = await fetch(url);
+    const data = await response.json();
+    const body = JSON.stringify(data);
 
     return {
       statusCode: 200,
       body,
-      headers: {
-        ...CORS_HEADERS,
-        "X-Query-Cache-Hit": cacheHit
-      }
+      headers: CORS_HEADERS,
     };
   } catch (err) {
     console.log(err);

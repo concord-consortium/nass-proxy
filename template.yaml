@@ -30,7 +30,7 @@ Resources:
     Properties:
       CodeUri: proxy/
       Handler: app.lambdaHandler
-      Runtime: nodejs18.x
+      Runtime: nodejs22.x
       Architectures:
         - x86_64
       Events:
